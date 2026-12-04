@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+ body{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}
+ h1{font-size:20px} .card{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}
+ .meta{font-size:12px;color:#666} .tag{background:#f3e3dc;color:#a4452a;border-radius:6px;padding:1px 7px;font-size:12px}
+ pre{background:#f6f6f6;padding:8px;border-radius:6px;white-space:pre-wrap;font-size:12px}
+ a{color:#a4452a}
+</style></head>
+<body>
+<h1>🤖 Agente Flotante · últimas capturas</h1>
+<div id="list">Cargando…</div>
+<script>
+ google.script.run.withSuccessHandler(function(rows){
+   var el=document.getElementById('list');
+   if(!rows.length){el.textContent='Aún no hay capturas.';return;}
+   el.innerHTML='';
+   rows.forEach(function(r){
+     var d=document.createElement('div');d.className='card';
+     var m=document.createElement('div');m.className='meta';
+     m.textContent=r.fecha+' · '+(r.titulo||r.url);
+     var t=document.createElement('span');t.className='tag';t.textContent=r.tipo||'—';
+     var p=document.createElement('p');p.textContent=r.resumen;
+     var pre=document.createElement('pre');pre.textContent=r.datos;
+     d.append(m,t,p,pre);el.appendChild(d);
+   });
+ }).getRecent();
+</script></body></html>
